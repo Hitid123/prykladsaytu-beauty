@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПрикладСайту — інтернет-магазин догляду за шкірою</title>
+<meta name="description" content="ПрикладСайту — доглядова косметика, доведено ефективна проти зморшок і акне. Персональний та чесний підхід.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="big-container">
+
+  <!-- ===================== HEADER ===================== -->
+  <div class="header">
+    <div class="navbar">
+      <div class="main-content header-content">
+        <div class="navbar-wrapper">
+          <a href="#" class="brand" aria-label="ПрикладСайту — на головну">
+            <span class="brand-text">ПрикладСайту</span>
+          </a>
+
+          <div class="menu-wrapper">
+            <nav class="nav-menu" id="navMenu">
+              <a href="#products" class="nav-link">Товари</a>
+              <a href="#about" class="nav-link">Про нас</a>
+              <a href="#" class="nav-link cart-link" id="cartOpen">
+                Мій кошик
+                <span class="cart-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M2 3h2.2l2.2 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.55L20 7H5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="9.5" cy="20" r="1.5" fill="currentColor"/>
+                    <circle cx="17" cy="20" r="1.5" fill="currentColor"/>
+                  </svg>
+                  <span class="cart-count" id="cartCount">0</span>
+                </span>
+              </a>
+              <a href="#contact" class="button-tan mobile-only">Зв'язатися</a>
+            </nav>
+            <a href="#contact" class="button-tan desktop-only">Зв'язатися</a>
+            <button class="nav-burger" id="navBurger" aria-label="Меню" aria-expanded="false">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== HERO ===================== -->
+  <div class="hero-homepage">
+    <div class="hero-main">
+      <div class="half-banner-text">
+        <div class="banner-wrapper">
+          <h1>Доведено ефективні<br>проти зморшок та акне</h1>
+          <p class="paragraph-medium banner-paragraph">Що робить нас іншими?<br>Ми ставимось до вас особисто — і чесно.</p>
+          <a href="#products" class="button-black">Купити догляд</a>
+        </div>
+      </div>
+      <div class="half-banner-product">
+        <img src="img/hero-products.svg" alt="Засоби ПрикладСайту" class="hero-image">
+      </div>
+    </div>
+    <div class="under-hero">
+      <div class="main-content under-hero-content">
+        <p class="paragraph-big reveal">Тисячі людей уже скористалися нашими послугами. Але будьмо відверті — жодних чарівних пігулок, лише наука. Саме тому ми робимо те, що робимо. Кожен заслуговує на чисту шкіру та впевненість у собі.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PRODUCTS ===================== -->
+  <div class="products-section" id="products">
+    <div class="main-content products-content">
+      <div class="section-head">
+        <h2 class="reveal">Наші товари</h2>
+        <div class="slider-arrows">
+          <button class="arrow left-arrow" data-slider="products" data-dir="-1" aria-label="Попередній товар">
+            <svg width="32" height="15" viewBox="0 0 32 15" fill="none" aria-hidden="true"><path d="M31 7.5H1m0 0L7.5 1M1 7.5 7.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="arrow right-arrow" data-slider="products" data-dir="1" aria-label="Наступний товар">
+            <svg width="32" height="15" viewBox="0 0 32 15" fill="none" aria-hidden="true"><path d="M1 7.5h30m0 0L24.5 1M31 7.5 24.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="slider product-slider" data-slider-name="products">
+        <div class="slider-mask product-slider-mask">
+          <div class="slider-track" id="productsTrack">
+
+            <div class="slide product-slide">
+              <div class="product-block">
+                <div class="product-overview">
+                  <p class="paragraph-medium semibold">Гель для душу</p>
+                  <div class="product-price">40.00 $</div>
+                </div>
+                <img src="img/product-gel.svg" alt="Гель для душу" class="product-image">
+                <div class="product-buttones-wrapper">
+                  <button class="button-white add-to-cart" data-name="Гель для душу" data-price="40">Купити</button>
+                  <a href="#products" class="button-transparent">Дізнатись більше</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide product-slide">
+              <div class="product-block">
+                <div class="product-overview">
+                  <p class="paragraph-medium semibold">Крем з медовою глазур'ю</p>
+                  <div class="product-price">38.00 $</div>
+                </div>
+                <img src="img/product-cream.svg" alt="Крем з медовою глазур'ю" class="product-image">
+                <div class="product-buttones-wrapper">
+                  <button class="button-white add-to-cart" data-name="Крем з медовою глазур'ю" data-price="38">Купити</button>
+                  <a href="#products" class="button-transparent">Дізнатись більше</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide product-slide">
+              <div class="product-block">
+                <div class="product-overview">
+                  <p class="paragraph-medium semibold">Вітамінна формула проти висипань</p>
+                  <div class="product-price">36.00 $</div>
+                </div>
+                <img src="img/product-formula.svg" alt="Вітамінна формула проти висипань" class="product-image">
+                <div class="product-buttones-wrapper">
+                  <button class="button-white add-to-cart" data-name="Вітамінна формула проти висипань" data-price="36">Купити</button>
+                  <a href="#products" class="button-transparent">Дізнатись більше</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide product-slide">
+              <div class="product-block">
+                <div class="product-overview">
+                  <p class="paragraph-medium semibold">Антивіковий очищувач</p>
+                  <div class="product-price">40.00 $</div>
+                </div>
+                <img src="img/product-cleanser.svg" alt="Антивіковий очищувач" class="product-image">
+                <div class="product-buttones-wrapper">
+                  <button class="button-white add-to-cart" data-name="Антивіковий очищувач" data-price="40">Купити</button>
+                  <a href="#products" class="button-transparent">Дізнатись більше</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide product-slide">
+              <div class="product-block">
+                <div class="product-overview">
+                  <p class="paragraph-medium semibold">Вітамінний крем для очей</p>
+                  <div class="product-price">32.00 $</div>
+                </div>
+                <img src="img/product-eye.svg" alt="Вітамінний крем для очей" class="product-image">
+                <div class="product-buttones-wrapper">
+                  <button class="button-white add-to-cart" data-name="Вітамінний крем для очей" data-price="32">Купити</button>
+                  <a href="#products" class="button-transparent">Дізнатись більше</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== VIDEO ===================== -->
+  <button class="video-section" id="videoSection" aria-label="Відтворити відео">
+    <div class="video-cover"></div>
+    <span class="play-state" id="playState">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="21" stroke="#fff" stroke-width="1.5"/><path d="M18 15l12 7-12 7V15z" fill="#fff"/></svg>
+    </span>
+  </button>
+
+  <!-- ===================== DERMATOLOGIST GRID ===================== -->
+  <div class="dermatologist-section">
+    <div class="main-content dermatologist-content">
+      <div class="dermatologist-list">
+
+        <div class="dermatologist-list-item derma-first-item reveal">
+          <div class="dermatologist-list-top short">
+            <h3>Поговоріть<br>з дерматологом сьогодні</h3>
+            <p>У нас є спеціаліст, готовий надати вам будь-яку відповідь і пораду, що вам потрібні.</p>
+          </div>
+          <a href="#products" class="button-black">Купити догляд</a>
+        </div>
+
+        <div class="dermatologist-list-item derma-second-item reveal">
+          <div class="dermatologist-list-top">
+            <h3>−10%<br>лише цього тижня</h3>
+          </div>
+          <p class="derma-note">−10% на наш<br>Антивіковий очищувач</p>
+        </div>
+
+        <div class="dermatologist-list-item derma-third-item reveal">
+          <div class="dermatologist-list-top">
+            <h3>Дбайливо<br>створено</h3>
+          </div>
+          <p class="derma-note">для вас.</p>
+        </div>
+
+        <div class="dermatologist-list-item derma-forth-item reveal">
+          <div class="dermatologist-list-top">
+            <h3>Обирають<br>інфлюенсери</h3>
+          </div>
+        </div>
+
+        <div class="dermatologist-list-item derma-fifth-item reveal">
+          <div class="dermatologist-list-top">
+            <h3>Дбайливо<br>створено</h3>
+            <p class="derma-note dark">Створено після років<br>досліджень</p>
+          </div>
+        </div>
+
+        <div class="dermatologist-list-item derma-sixt-item reveal">
+          <div class="dermatologist-list-top short">
+            <h3>Отримайте свій<br>індивідуальний<br>догляд за шкірою</h3>
+            <p>У нас є спеціаліст, готовий надати вам будь-яку відповідь і пораду, що вам потрібні.</p>
+          </div>
+          <a href="#products" class="button-black">Купити догляд</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ABOUT ===================== -->
+  <div class="about-us-section" id="about">
+    <div class="about-us-section-image"></div>
+    <div class="half about-section-half">
+      <div class="about-us-section-wrapper">
+        <div class="about-us-section-text">
+          <h2 class="reveal">Наша відданість сталому розвитку</h2>
+          <p class="paragraph-medium about-us-section-paragraph">Ми хочемо задовольняти потреби сьогодення, не ставлячи під загрозу здатність майбутніх поколінь задовольняти свої власні.</p>
+          <p class="about-us-paragraph">Сталий розвиток тримається на трьох опорах: економічній, екологічній та соціальній — прибуток, планета і люди. Наші формули доведено ефективні, містять лише натуральні інгредієнти та не тестуються на тваринах.</p>
+          <a href="#about" class="button-black">Більше про нас</a>
+        </div>
+      </div>
+    </div>
+    <div class="center-inner">
+      <img src="img/product-gel-big.svg" alt="" class="about-us-product-image">
+    </div>
+  </div>
+
+  <!-- ===================== ARTICLES ===================== -->
+  <div class="articles-section">
+    <div class="main-content articles-content">
+      <div class="section-head">
+        <h2 class="reveal">Читайте новинки</h2>
+        <div class="slider-arrows">
+          <button class="arrow left-arrow" data-slider="articles" data-dir="-1" aria-label="Попередня стаття">
+            <svg width="32" height="15" viewBox="0 0 32 15" fill="none" aria-hidden="true"><path d="M31 7.5H1m0 0L7.5 1M1 7.5 7.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="arrow right-arrow" data-slider="articles" data-dir="1" aria-label="Наступна стаття">
+            <svg width="32" height="15" viewBox="0 0 32 15" fill="none" aria-hidden="true"><path d="M1 7.5h30m0 0L24.5 1M31 7.5 24.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="slider article-slider" data-slider-name="articles">
+        <div class="slider-mask article-slider-mask">
+          <div class="slider-track" id="articlesTrack">
+
+            <div class="slide article-slide">
+              <div class="article-block art-1">
+                <div class="article-overview">
+                  <h3>10 найкращих порад для здорової шкіри взимку</h3>
+                  <p>Дізнайтесь більше про те, що кажуть експерти…</p>
+                </div>
+                <div class="article-buttones-wrapper">
+                  <a href="#" class="button-white">Читати зараз</a>
+                  <a href="#" class="button-transparent light">До блогу</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide article-slide">
+              <div class="article-block art-2">
+                <div class="article-overview">
+                  <h3>Дерматологи діляться 10 порадами для сухої шкіри, що свербить</h3>
+                  <p>Дізнайтесь більше про те, що кажуть експерти…</p>
+                </div>
+                <div class="article-buttones-wrapper">
+                  <a href="#" class="button-white">Читати зараз</a>
+                  <a href="#" class="button-transparent light">До блогу</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide article-slide">
+              <div class="article-block art-3">
+                <div class="article-overview">
+                  <h3>Як користуватися зволожувачами при псоріазі, щоб уникнути лущення</h3>
+                  <p>Дізнайтесь більше про те, що кажуть експерти…</p>
+                </div>
+                <div class="article-buttones-wrapper">
+                  <a href="#" class="button-white">Читати зараз</a>
+                  <a href="#" class="button-transparent light">До блогу</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide article-slide">
+              <div class="article-block art-4">
+                <div class="article-overview">
+                  <h3>Чи може гіалуронова кислота зробити волосся блискучим і здоровим?</h3>
+                  <p>Дізнайтесь більше про те, що кажуть експерти…</p>
+                </div>
+                <div class="article-buttones-wrapper">
+                  <a href="#" class="button-white">Читати зараз</a>
+                  <a href="#" class="button-transparent light">До блогу</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide article-slide">
+              <div class="article-block art-5">
+                <div class="article-overview">
+                  <h3>Чому кето-дієта спричиняє випадіння волосся (і як це зупинити)</h3>
+                  <p>Дізнайтесь більше про те, що кажуть експерти…</p>
+                </div>
+                <div class="article-buttones-wrapper">
+                  <a href="#" class="button-white">Читати зараз</a>
+                  <a href="#" class="button-transparent light">До блогу</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== STEPS ===================== -->
+  <div class="steps-section">
+    <div class="main-content steps-content">
+      <div class="center-block">
+        <h2 class="reveal">Догляд за шкірою в 4 кроки</h2>
+        <div class="steps-holder">
+          <div class="dotted-line"></div>
+          <div class="steps-wrapper">
+
+            <div class="step-block reveal">
+              <div class="step-number-wrapper"><div class="step-number number-1">Крок 01.</div></div>
+              <img src="img/step-1.svg" alt="" class="step-icon">
+              <p class="paragraph-medium semibold">Вмийтесь <span class="underline">Очищувачем</span></p>
+              <p>Перший крок будь-якого догляду — очищення обличчя.</p>
+            </div>
+
+            <div class="step-block reveal">
+              <div class="step-number-wrapper"><div class="step-number number-2">Крок 02.</div></div>
+              <img src="img/step-2.svg" alt="" class="step-icon">
+              <p class="paragraph-medium semibold">Нанесіть <span class="underline">Сироватку</span></p>
+              <p>Сироватка, підібрана під потреби вашої шкіри, лікує та захищає.</p>
+            </div>
+
+            <div class="step-block reveal">
+              <div class="step-number-wrapper"><div class="step-number number-3">Крок 03.</div></div>
+              <img src="img/step-3.svg" alt="" class="step-icon">
+              <p class="paragraph-medium semibold">Не пропускайте <span class="underline">Зволоження</span></p>
+              <p>Далі — щільніші формули, як-от крем, щоб шкіра залишалася зволоженою.</p>
+            </div>
+
+            <div class="step-block reveal">
+              <div class="step-number-wrapper"><div class="step-number number-4">Крок 04.</div></div>
+              <img src="img/step-4.svg" alt="" class="step-icon">
+              <p class="paragraph-medium semibold">Завершіть <span class="underline">Санскріном</span></p>
+              <p>Це найважливіший крок будь-якого догляду, незалежно від типу шкіри та віку.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== INSTAGRAM ===================== -->
+  <div class="instagram-feed-section">
+    <div class="main-content instagram-feed">
+      <div class="center-block"><h2 class="reveal">Стрічка Instagram</h2></div>
+      <div class="instagram-feed-list">
+        <a href="#" class="instagram-feed-list-item ig-1" aria-label="Допис в Instagram"></a>
+        <a href="#" class="instagram-feed-list-item ig-2" aria-label="Допис в Instagram"></a>
+        <a href="#" class="instagram-feed-list-item ig-3" aria-label="Допис в Instagram"></a>
+        <a href="#" class="instagram-feed-list-item ig-4" aria-label="Допис в Instagram"></a>
+        <a href="#" class="instagram-feed-list-item ig-5" aria-label="Допис в Instagram"></a>
+        <a href="#" class="instagram-feed-list-item ig-6" aria-label="Допис в Instagram"></a>
+        <a href="#" class="instagram-feed-list-item ig-7" aria-label="Допис в Instagram"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <div class="footer" id="contact">
+    <div class="half-footer-contact">
+      <div class="footer-inner">
+        <div class="form-wrapper">
+          <h2>Зв'яжіться з нами</h2>
+          <div class="form-block">
+            <form id="contactForm" novalidate>
+              <label class="field-label" for="fName">Ім'я*</label>
+              <input class="text-field" id="fName" name="name" type="text" required maxlength="80" placeholder="Ваше ім'я">
+              <label class="field-label" for="fEmail">Email*</label>
+              <input class="text-field" id="fEmail" name="email" type="email" required placeholder="you@example.com">
+              <label class="field-label" for="fMsg">Повідомлення* (мін. 120 символів)</label>
+              <textarea class="text-field textarea" id="fMsg" name="message" required minlength="120" placeholder="Розкажіть, чим ми можемо допомогти…"></textarea>
+              <button type="submit" class="button-black submit-button">Надіслати</button>
+            </form>
+            <div class="form-success" id="formSuccess" hidden>Дякуємо! Ваше повідомлення отримано.</div>
+            <div class="form-error" id="formError" hidden>Ой! Щось пішло не так під час надсилання форми.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="half-footer-links">
+      <div class="footer-inner-right">
+        <div class="footer-header">
+          <a href="#" class="footer-logo"><span class="brand-text">ПрикладСайту</span></a>
+        </div>
+
+        <div class="links-wrapper">
+          <div class="footer-block">
+            <p class="paragraph-medium footer-title">Про нас</p>
+            <ul class="footer-list">
+              <li><a href="#" class="footer-link">Головна</a></li>
+              <li><a href="#" class="footer-link">Наші експерти</a></li>
+              <li><a href="#" class="footer-link">Блог</a></li>
+              <li><a href="#" class="footer-link">Сталий розвиток</a></li>
+              <li><a href="#" class="footer-link">Кар'єра</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-block">
+            <p class="paragraph-medium footer-title">Товари</p>
+            <ul class="footer-list">
+              <li><a href="#products" class="footer-link">Гель для душу</a></li>
+              <li><a href="#products" class="footer-link">Крем з медовою глазур'ю</a></li>
+              <li><a href="#products" class="footer-link">Вітамінна формула</a></li>
+              <li><a href="#products" class="footer-link">Антивіковий очищувач</a></li>
+              <li><a href="#products" class="footer-link">Крем для очей</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-block">
+            <p class="paragraph-medium footer-title">Допомога</p>
+            <ul class="footer-list">
+              <li><a href="#" class="footer-link">Доставка</a></li>
+              <li><a href="#" class="footer-link">Повернення</a></li>
+              <li><a href="#" class="footer-link">Оплата</a></li>
+              <li><a href="#" class="footer-link">Часті питання</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-block">
+            <p class="paragraph-medium footer-title">Контакти</p>
+            <div class="contact-holder">
+              <span class="contact-label">Пошта</span>
+              <a href="mailto:hello@example.com" class="footer-link">hello@example.com</a>
+            </div>
+            <div class="contact-holder">
+              <span class="contact-label">Телефон</span>
+              <a href="tel:+380440000000" class="footer-link">+380 44 000 00 00</a>
+            </div>
+          </div>
+
+          <div class="footer-block">
+            <p class="paragraph-medium footer-title">Ми в мережах</p>
+            <div class="social-block">
+              <a href="#" class="social-link" aria-label="Instagram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+              </a>
+              <a href="#" class="social-link" aria-label="Facebook">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 8.5h2.5V5.6H14c-2 0-3.4 1.4-3.4 3.4v1.6H8.4V13h2.2v6.4h2.9V13h2.4l.4-2.4h-2.8V9.3c0-.5.2-.8.5-.8z" fill="currentColor"/></svg>
+              </a>
+              <a href="#" class="social-link" aria-label="TikTok">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4v9.6a2.6 2.6 0 1 1-2.2-2.57V13a.9.9 0 1 0 .9.9V4h2.1c.2 1.6 1.3 2.8 3 3v2.1c-1.2-.05-2.3-.45-3.2-1.1" fill="currentColor"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-wrapper">
+          <div class="footer-links-wrapper">
+            <a href="#" class="footer-link">Умови використання</a>
+            <a href="#" class="footer-link">Політика конфіденційності</a>
+          </div>
+          <p class="paragraph-small">© 2026 ПрикладСайту. Усі права застережено. ПрикладСайту — демонстраційний вебсайт.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== CART ===================== -->
+<div class="cart-backdrop" id="cartBackdrop" hidden></div>
+<aside class="cart-panel" id="cartPanel" hidden aria-label="Кошик">
+  <div class="cart-head">
+    <h4>Ваш кошик</h4>
+    <button class="cart-close" id="cartClose" aria-label="Закрити кошик">&times;</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <p class="cart-empty" id="cartEmpty">Товарів не знайдено.</p>
+    <div class="cart-list" id="cartList"></div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-subtotal"><span>Проміжний підсумок</span><span id="cartSubtotal">0.00 $</span></div>
+    <button class="button-black cart-checkout" id="cartCheckout">Перейти до оплати</button>
+    <p class="cart-note">Оплата через браузер.</p>
+  </div>
+</aside>
+
+<!-- ===================== VIDEO LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрити">&times;</button>
+  <div class="lightbox-inner">
+    <div class="lightbox-video">
+      <div class="lb-play"></div>
+      <p>Демонстраційне відео ПрикладСайту</p>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

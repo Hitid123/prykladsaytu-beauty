@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 312" width="180" height="312" role="img" aria-label="Медова глазур">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#EFEAE2"/>
+      <stop offset=".28" stop-color="#FFFFFF"/>
+      <stop offset=".72" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EFEAE2"/>
+    </linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C79A55" stop-opacity=".78"/>
+      <stop offset=".35" stop-color="#C79A55"/>
+      <stop offset="1" stop-color="#C79A55" stop-opacity=".7"/>
+    </linearGradient>
+    <clipPath id="clip"><rect x="31" y="40" width="118" height="268" rx="16"/></clipPath>
+  </defs>
+
+  <ellipse cx="90" cy="306" rx="73" ry="9" fill="#000" opacity=".10"/>
+  <rect x="35" y="2" width="110" height="50" rx="13" fill="url(#c)"/>
+  <rect x="31" y="40" width="118" height="268" rx="16" fill="url(#g)"/>
+
+  <g clip-path="url(#clip)" opacity=".55">
+    <g transform="translate(30 66) scale(1.05)">
+<g id="bt" stroke="#C98F73" stroke-width="1.1" fill="none" opacity="1">
+  <path d="M60 10c-22 16-30 44-22 70 20-6 34-24 36-46 1-9 -3-18 -14-24z"/>
+  <path d="M60 10c22 16 30 44 22 70-20-6-34-24-36-46-1-9 3-18 14-24z"/>
+  <path d="M60 22v58"/>
+  <path d="M42 40c8 6 14 14 18 24M78 40c-8 6-14 14-18 24"/>
+</g></g>
+    <g transform="translate(30 178) scale(.9)">
+<g id="bt2" stroke="#C98F73" stroke-width="1.1" fill="none" opacity="0.8">
+  <path d="M60 10c-22 16-30 44-22 70 20-6 34-24 36-46 1-9 -3-18 -14-24z"/>
+  <path d="M60 10c22 16 30 44 22 70-20-6-34-24-36-46-1-9 3-18 14-24z"/>
+  <path d="M60 22v58"/>
+  <path d="M42 40c8 6 14 14 18 24M78 40c-8 6-14 14-18 24"/>
+</g></g>
+  </g>
+
+  <text x="90" y="179.36" text-anchor="middle"
+        font-family="Outfit, sans-serif" font-size="13" font-weight="600" fill="#1c1c1c">ПрикладСайту</text>
+  <text x="90" y="199.36" text-anchor="middle"
+        font-family="Outfit, sans-serif" font-size="10.5" fill="#5b5b5b">Медова глазур</text>
+  <text x="90" y="290" text-anchor="middle"
+        font-family="Outfit, sans-serif" font-size="8" fill="#8a8a8a">75 мл</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 800" width="760" height="800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A08D80"/><stop offset="1" stop-color="#4E4139"/>
+    </linearGradient>
+    
+<pattern id="leaves" width="140" height="140" patternUnits="userSpaceOnUse">
+  <g stroke="#F0E5DC" stroke-width="1" fill="none" opacity="0.3">
+    <path d="M20 110c14-30 40-46 72-48-6 32-28 52-58 56-6 1-11-3-14-8z"/>
+    <path d="M28 118c22-16 42-30 60-52"/>
+    <path d="M95 20c-10 14-12 30-6 44 14-6 22-20 20-34-1-5-6-9-14-10z"/>
+  </g>
+</pattern>
+  </defs>
+  <rect width="760" height="800" fill="url(#bg)"/>
+  <rect width="760" height="800" fill="url(#leaves)"/>
+  <circle cx="623.1999999999999" cy="144" r="228" fill="#F0E5DC" opacity=".07"/>
+  <circle cx="91.2" cy="688" r="167.2" fill="#F0E5DC" opacity=".06"/>
+</svg>

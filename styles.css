@@ -1,0 +1,454 @@
+/* ============ ПрикладСайту — доглядова косметика ============ */
+
+:root{
+  --cream:        #F0EDE8;
+  --cream-dark:   #DDD8D1;
+  --tan:          #AFA492;
+  --ink:          #000;
+  --white:        #fff;
+  --gutter:       max(20px, calc((100vw - min(80vw, 1240px)) / 2));
+  --radius:       20px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:'Outfit',sans-serif;
+  font-size:16px;
+  font-weight:400;
+  line-height:1.62;
+  color:var(--ink);
+  background:var(--white);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+img{max-width:100%;display:block}
+button{font-family:inherit}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.01em}
+h1{font-size:68px;line-height:1.12}
+h2{font-size:50px;line-height:1.16}
+h3{font-size:36px;line-height:1.22}
+p{margin:0}
+
+.paragraph-big{font-size:24px;line-height:1.42}
+.paragraph-medium{font-size:22px;line-height:1.45}
+.paragraph-small{font-size:14px;line-height:1.42}
+.semibold{font-weight:600}
+.underline{text-decoration:underline;text-underline-offset:4px}
+
+.main-content{width:80%;max-width:1240px;margin:0 auto}
+
+/* ---------- buttons ---------- */
+.button-black,
+.button-white,
+.button-transparent,
+.button-tan{
+  display:inline-block;
+  border:none;
+  border-radius:40px;
+  font-size:20px;
+  line-height:1.4;
+  font-weight:400;
+  padding:9px 26px;
+  cursor:pointer;
+  transition:transform .2s ease, background-color .2s ease, color .2s ease;
+  text-align:center;
+}
+.button-black{background:var(--ink);color:var(--white)}
+.button-black:hover{background:#2b2b2b;transform:translateY(-2px)}
+.button-white{background:var(--white);color:var(--ink)}
+.button-white:hover{background:#efefef;transform:translateY(-2px)}
+.button-transparent{background:transparent;color:var(--ink);border:1px solid rgba(0,0,0,.35)}
+.button-transparent:hover{background:rgba(0,0,0,.06)}
+.button-transparent.light{color:var(--white);border-color:rgba(255,255,255,.6)}
+.button-transparent.light:hover{background:rgba(255,255,255,.16)}
+.button-tan{background:var(--tan);color:var(--white);font-size:18px;padding:14px 34px}
+.button-tan:hover{background:#9c917e;transform:translateY(-2px)}
+
+/* ---------- header ---------- */
+.header{position:relative;z-index:60;background:var(--white)}
+.navbar{height:94px;display:flex;align-items:center}
+.header-content{width:80%;max-width:1240px}
+.navbar-wrapper{display:flex;align-items:center;justify-content:space-between;height:54px}
+
+.brand-text{font-size:24px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+
+.menu-wrapper{display:flex;align-items:center;gap:44px}
+.nav-menu{display:flex;align-items:center;gap:44px}
+.nav-link{font-size:18px;transition:opacity .2s}
+.nav-link:hover{opacity:.6}
+
+.cart-link{display:inline-flex;align-items:center;gap:8px}
+.cart-icon{position:relative;display:inline-flex}
+.cart-count{
+  position:absolute;top:-7px;right:-9px;
+  min-width:18px;height:18px;padding:0 4px;
+  background:#E8846B;color:#fff;border-radius:9px;
+  font-size:11px;line-height:18px;text-align:center;font-weight:500;
+}
+
+.nav-burger{display:none;background:none;border:none;padding:8px;cursor:pointer}
+.nav-burger span{display:block;width:26px;height:2px;background:#000;margin:5px 0;transition:.25s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-only{display:none}
+
+/* ---------- hero ---------- */
+.hero-homepage{background:var(--cream);position:relative}
+.hero-main{background:var(--cream-dark);min-height:404px;display:flex;position:relative}
+.half-banner-text{
+  width:50%;display:flex;align-items:center;
+  padding:60px var(--gutter) 60px var(--gutter);
+}
+.banner-wrapper{width:100%;max-width:512px}
+.banner-paragraph{margin-top:35px}
+.banner-wrapper .button-black{margin-top:30px}
+
+.half-banner-product{width:50%;position:relative}
+.hero-image{
+  position:absolute;top:60px;left:0;width:100%;max-width:640px;
+  height:auto;
+  filter:drop-shadow(0 40px 60px rgba(0,0,0,.14));
+  animation:heroIn 1s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+.under-hero{padding:200px 0 110px}
+.under-hero-content{width:min(700px, 80%);text-align:center}
+
+/* ---------- section head + sliders ---------- */
+.products-section,.articles-section{padding:120px 0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.slider-arrows{display:flex;gap:14px;flex:none}
+.arrow{
+  width:56px;height:56px;border-radius:50%;border:none;
+  background:var(--ink);color:var(--white);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:transform .2s ease,opacity .2s ease;
+}
+.arrow:hover{transform:scale(1.06)}
+.arrow:disabled{opacity:.28;cursor:default;transform:none}
+
+.slider{margin-top:35px}
+.slider-mask{overflow:visible;position:relative}
+.slider-track{display:flex;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.slide{flex:none}
+
+.product-slider-mask{width:45.5%}
+.product-slide{width:100%;padding-right:20px}
+.article-slider-mask{width:69.2%}
+.article-slide{width:100%;padding-right:20px}
+
+/* ---------- product card ---------- */
+.product-block{
+  background:var(--cream);border-radius:var(--radius);
+  padding:36px 36px 32px;height:610px;
+  display:flex;flex-direction:column;
+  transition:transform .3s ease;
+}
+.product-block:hover{transform:translateY(-6px)}
+.product-overview{min-height:92px}
+.product-price{margin-top:4px;font-size:18px;opacity:.75}
+.product-image{
+  margin:16px auto;height:312px;width:auto;object-fit:contain;
+  transition:transform .4s cubic-bezier(.2,.7,.2,1);
+}
+.product-block:hover .product-image{transform:translateY(-10px) scale(1.03)}
+.product-buttones-wrapper{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+
+/* ---------- video ---------- */
+.video-section{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;height:586px;border:none;padding:0;cursor:pointer;
+  background:var(--cream);position:relative;overflow:hidden;
+}
+.video-cover{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(120% 90% at 20% 20%, #EFE7DD 0%, transparent 60%),
+    radial-gradient(90% 80% at 80% 70%, #D8CFC2 0%, transparent 65%),
+    linear-gradient(120deg,#E7E0D6,#CFC6B8);
+}
+.video-cover::after{
+  content:"";position:absolute;inset:0;
+  background:url("img/leaf-pattern.svg") center/560px repeat;
+  opacity:.28;
+}
+.play-state{position:relative;z-index:2;transition:transform .25s}
+.video-section:hover .play-state{transform:scale(1.12)}
+
+/* ---------- dermatologist grid ---------- */
+.dermatologist-section{padding:0 0 120px}
+.dermatologist-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.dermatologist-list-item{
+  background-color:var(--cream);border-radius:var(--radius);
+  padding:40px;display:flex;flex-direction:column;justify-content:space-between;
+  min-height:420px;
+  background-repeat:no-repeat;background-position:center;background-size:cover;
+  position:relative;overflow:hidden;
+}
+.dermatologist-list-top.short{max-width:262px}
+.dermatologist-list-top{max-width:178px}
+.dermatologist-list-item p{font-size:16px;margin-top:20px}
+.derma-note{font-size:16px}
+.dermatologist-list-item .button-black{align-self:flex-start;margin-top:24px}
+
+.derma-first-item{grid-column:span 2;background-image:url("img/derma-1.svg")}
+.derma-second-item{background-image:url("img/derma-2.svg");color:#fff}
+.derma-third-item{background-image:url("img/derma-3.svg");color:#fff}
+.derma-forth-item{background-image:url("img/derma-4.svg");color:#fff}
+.derma-fifth-item{background-image:url("img/derma-5.svg")}
+.derma-sixt-item{grid-column:span 2;background-image:url("img/derma-6.svg");color:#fff}
+.derma-note.dark{color:#000}
+
+/* ---------- about ---------- */
+.about-us-section{display:flex;position:relative;min-height:880px}
+.about-us-section-image{
+  width:50%;background:var(--cream) url("img/about.svg") center/cover no-repeat;
+}
+.about-section-half{width:50%;display:flex;align-items:center;padding:94px var(--gutter)}
+.about-us-section-wrapper{width:100%;max-width:512px;margin-left:auto}
+.about-us-section-text{max-width:307px;margin-left:auto}
+.about-us-section-paragraph{margin-top:35px}
+.about-us-paragraph{margin-top:30px}
+.about-us-section-text .button-black{margin-top:30px}
+.center-inner{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
+}
+.about-us-product-image{width:192px;height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.2))}
+
+/* ---------- article card ---------- */
+.article-block{
+  border-radius:var(--radius);height:740px;padding:44px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  color:#fff;position:relative;overflow:hidden;
+  background-size:cover;background-position:center;
+}
+.article-block::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.62) 0%,rgba(0,0,0,.15) 55%,rgba(0,0,0,0) 100%);
+}
+.article-overview,.article-buttones-wrapper{position:relative;z-index:2}
+.article-overview h3{max-width:70%}
+.article-overview p{margin-top:14px;font-size:18px;opacity:.9}
+.article-buttones-wrapper{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.art-1{background-image:url("img/article-1.svg")}
+.art-2{background-image:url("img/article-2.svg")}
+.art-3{background-image:url("img/article-3.svg")}
+.art-4{background-image:url("img/article-4.svg")}
+.art-5{background-image:url("img/article-5.svg")}
+
+/* ---------- steps ---------- */
+.steps-section{padding:0 0 120px}
+.center-block{text-align:center}
+.steps-holder{position:relative;margin-top:60px}
+.dotted-line{
+  position:absolute;top:20px;left:10%;right:10%;height:2px;
+  background-image:linear-gradient(to right,rgba(0,0,0,.45) 45%,transparent 0);
+  background-size:12px 2px;background-repeat:repeat-x;
+}
+.steps-wrapper{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:60px;
+  position:relative;text-align:left;
+}
+.step-block{display:flex;flex-direction:column}
+.step-number-wrapper{margin-bottom:26px}
+.step-number{
+  display:inline-block;background:var(--ink);color:#fff;
+  border-radius:40px;padding:5px 18px;font-size:15px;
+}
+.step-icon{width:52px;height:52px;margin-bottom:18px}
+.step-block p+p{margin-top:12px;font-size:16px}
+
+/* ---------- instagram ---------- */
+.instagram-feed-section{padding:0 0 120px}
+.instagram-feed-list{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:35px;
+}
+.instagram-feed-list-item{
+  aspect-ratio:1/1;border-radius:8px;background:var(--cream);
+  background-size:cover;background-position:center;
+  transition:transform .3s ease,filter .3s ease;
+}
+.instagram-feed-list-item:hover{transform:scale(1.03);filter:brightness(1.05)}
+.ig-1{grid-column:span 2;grid-row:span 2;background-image:url("img/ig-1.svg")}
+.ig-2{background-image:url("img/ig-2.svg")}
+.ig-3{background-image:url("img/ig-3.svg")}
+.ig-4{background-image:url("img/ig-4.svg")}
+.ig-5{background-image:url("img/ig-5.svg")}
+.ig-6{background-image:url("img/ig-6.svg")}
+.ig-7{background-image:url("img/ig-7.svg")}
+
+/* ---------- footer ---------- */
+.footer{display:flex;flex-wrap:wrap}
+.half-footer-contact{width:50%;background:var(--cream);padding:206px var(--gutter) 207px}
+.footer-inner{width:100%;max-width:512px;margin-left:auto}
+.form-wrapper{max-width:452px}
+
+.field-label{display:block;margin:26px 0 8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.text-field{
+  width:100%;padding:12px 0;border:none;border-bottom:1px solid rgba(0,0,0,.35);
+  background:transparent;font-family:inherit;font-size:17px;color:var(--ink);
+  transition:border-color .2s;
+}
+.text-field:focus{outline:none;border-bottom-color:var(--ink)}
+.textarea{min-height:110px;resize:vertical}
+.submit-button{margin-top:34px}
+.form-success,.form-error{margin-top:20px;padding:14px 18px;border-radius:12px;font-size:16px}
+.form-success{background:#DCE7DB}
+.form-error{background:#F3DAD4}
+
+.half-footer-links{width:50%;background:var(--tan);padding:81px var(--gutter)}
+.footer-inner-right{width:100%;max-width:512px}
+.footer-header{margin-bottom:60px}
+.footer-header .brand-text{font-size:22px;color:#fff}
+.links-wrapper{display:flex;flex-wrap:wrap;gap:42px 40px}
+.footer-block{min-width:122px}
+.footer-title{margin-bottom:16px;font-weight:600}
+.footer-list li+li{margin-top:8px}
+.footer-link{font-size:16px;transition:opacity .2s}
+.footer-link:hover{opacity:.6;text-decoration:underline}
+.contact-holder{margin-bottom:10px}
+.contact-label{display:block;font-size:13px;opacity:.7}
+.social-block{display:flex;gap:14px}
+.social-link{transition:transform .2s}
+.social-link:hover{transform:translateY(-2px)}
+.footer-wrapper{margin-top:100px}
+.footer-links-wrapper{display:flex;flex-wrap:wrap;gap:26px}
+.footer-wrapper .paragraph-small{margin-top:15px;opacity:.85}
+
+/* ---------- cart ---------- */
+.cart-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:100;animation:fade .25s}
+.cart-panel{
+  position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);
+  background:#fff;z-index:101;display:flex;flex-direction:column;
+  animation:slideIn .3s cubic-bezier(.2,.7,.2,1);
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:none}}
+.cart-head{display:flex;align-items:center;justify-content:space-between;padding:26px 28px;border-bottom:1px solid rgba(0,0,0,.12)}
+.cart-head h4{font-size:24px}
+.cart-close{background:none;border:none;font-size:34px;line-height:1;cursor:pointer}
+.cart-body{flex:1;overflow-y:auto;padding:20px 28px}
+.cart-empty{opacity:.6;padding:20px 0}
+.cart-item{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.cart-item img{width:56px;height:76px;object-fit:contain;flex:none}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font-weight:600;font-size:16px}
+.cart-item-price{font-size:14px;opacity:.7}
+.cart-item .remove{background:none;border:none;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 0;opacity:.7}
+.cart-qty{width:56px;padding:6px 8px;border:1px solid rgba(0,0,0,.2);border-radius:8px;font-family:inherit}
+.cart-foot{padding:22px 28px 28px;border-top:1px solid rgba(0,0,0,.12)}
+.cart-subtotal{display:flex;justify-content:space-between;font-size:18px;font-weight:600;margin-bottom:18px}
+.cart-checkout{width:100%}
+.cart-note{margin-top:12px;text-align:center;font-size:13px;opacity:.6}
+
+/* ---------- lightbox ---------- */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:120;display:flex;align-items:center;justify-content:center;animation:fade .25s}
+.lightbox-close{position:absolute;top:22px;right:30px;background:none;border:none;color:#fff;font-size:42px;line-height:1;cursor:pointer}
+.lightbox-inner{width:min(1000px,90vw)}
+.lightbox-video{
+  aspect-ratio:16/9;border-radius:14px;
+  background:linear-gradient(120deg,#3a352e,#6e6558);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;
+}
+.lb-play{
+  width:0;height:0;border-left:26px solid #fff;
+  border-top:16px solid transparent;border-bottom:16px solid transparent;
+  animation:pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .hero-image{animation:none}
+}
+
+/* ============ responsive ============ */
+@media (max-width:1200px){
+  h1{font-size:56px}
+  h2{font-size:42px}
+  h3{font-size:30px}
+  .product-slider-mask{width:60%}
+  .article-slider-mask{width:82%}
+  .dermatologist-list{grid-template-columns:repeat(2,1fr)}
+  .derma-first-item,.derma-sixt-item{grid-column:span 2}
+}
+
+@media (max-width:991px){
+  .main-content,.header-content{width:88%}
+  :root{--gutter:6vw}
+  .desktop-only{display:none}
+  .mobile-only{display:inline-block}
+  .nav-burger{display:block}
+  .nav-menu{
+    position:absolute;top:94px;left:0;right:0;
+    background:#fff;flex-direction:column;align-items:flex-start;
+    gap:22px;padding:26px 6vw 34px;
+    box-shadow:0 18px 40px rgba(0,0,0,.12);
+    display:none;
+  }
+  .nav-menu.open{display:flex}
+  .menu-wrapper{gap:12px}
+
+  .hero-main{flex-direction:column;min-height:0}
+  .half-banner-text{width:100%;padding:70px var(--gutter) 40px}
+  .half-banner-product{width:100%;height:420px}
+  .hero-image{position:relative;top:0;margin:0 auto;max-width:78%}
+  .under-hero{padding:60px 0 80px}
+
+  .products-section,.articles-section{padding:80px 0}
+  .product-slider-mask{width:78%}
+  .article-slider-mask{width:92%}
+  .product-block{height:auto}
+  .video-section{height:400px}
+
+  .about-us-section{flex-direction:column;min-height:0}
+  .about-us-section-image{width:100%;height:340px}
+  .about-section-half{width:100%;padding:70px var(--gutter)}
+  .about-us-section-wrapper,.about-us-section-text{max-width:none;margin:0}
+  .center-inner{display:none}
+  .article-block{height:560px;padding:32px}
+  .article-overview h3{max-width:100%}
+
+  .steps-wrapper{grid-template-columns:repeat(2,1fr);gap:44px}
+  .dotted-line{display:none}
+  .instagram-feed-list{grid-template-columns:repeat(3,1fr)}
+  .ig-1{grid-column:span 2;grid-row:span 2}
+
+  .footer{flex-direction:column}
+  .half-footer-contact,.half-footer-links{width:100%;padding:70px var(--gutter)}
+  .footer-inner{margin:0}
+  .footer-wrapper{margin-top:60px}
+}
+
+@media (max-width:600px){
+  h1{font-size:40px}
+  h2{font-size:32px}
+  h3{font-size:26px}
+  .paragraph-big{font-size:19px}
+  .paragraph-medium{font-size:18px}
+  .button-black,.button-white,.button-transparent{font-size:17px;padding:9px 22px}
+  .product-slider-mask,.article-slider-mask{width:100%}
+  .slide{padding-right:0}
+  .dermatologist-list{grid-template-columns:1fr}
+  .derma-first-item,.derma-sixt-item{grid-column:span 1}
+  .steps-wrapper{grid-template-columns:1fr}
+  .instagram-feed-list{grid-template-columns:repeat(2,1fr)}
+  .section-head{flex-direction:column;align-items:flex-start;gap:18px}
+  .video-section{height:300px}
+}
