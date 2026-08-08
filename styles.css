@@ -12,6 +12,9 @@
 
 *,*::before,*::after{box-sizing:border-box}
 
+/* display:flex у панелей інакше перебиває приховування атрибутом hidden */
+[hidden]{display:none !important}
+
 html{scroll-behavior:smooth}
 
 body{
@@ -32,7 +35,7 @@ a{color:inherit;text-decoration:none}
 ul{margin:0;padding:0;list-style:none}
 
 h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.01em}
-h1{font-size:68px;line-height:1.12}
+h1{font-size:clamp(34px,3.7vw,53px);line-height:1.12}
 h2{font-size:50px;line-height:1.16}
 h3{font-size:36px;line-height:1.22}
 p{margin:0}
@@ -105,14 +108,14 @@ p{margin:0}
 .hero-homepage{background:var(--cream);position:relative}
 .hero-main{background:var(--cream-dark);min-height:404px;display:flex;position:relative}
 .half-banner-text{
-  width:50%;display:flex;align-items:center;
-  padding:60px var(--gutter) 60px var(--gutter);
+  width:54%;display:flex;align-items:center;
+  padding:60px 16px 60px var(--gutter);
 }
-.banner-wrapper{width:100%;max-width:512px}
+.banner-wrapper{width:100%;max-width:620px}
 .banner-paragraph{margin-top:35px}
 .banner-wrapper .button-black{margin-top:30px}
 
-.half-banner-product{width:50%;position:relative}
+.half-banner-product{width:46%;position:relative}
 .hero-image{
   position:absolute;top:60px;left:0;width:100%;max-width:640px;
   height:auto;
@@ -125,8 +128,8 @@ p{margin:0}
 .under-hero-content{width:min(700px, 80%);text-align:center}
 
 /* ---------- section head + sliders ---------- */
-.products-section,.articles-section{padding:120px 0}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.products-section,.articles-section{padding:120px 0;overflow:hidden}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:56px}
 .slider-arrows{display:flex;gap:14px;flex:none}
 .arrow{
   width:56px;height:56px;border-radius:50%;border:none;
@@ -179,8 +182,8 @@ p{margin:0}
 }
 .video-cover::after{
   content:"";position:absolute;inset:0;
-  background:url("img/leaf-pattern.svg") center/560px repeat;
-  opacity:.28;
+  background:url("img/leaf-pattern.svg") center/220px repeat;
+  opacity:.16;
 }
 .play-state{position:relative;z-index:2;transition:transform .25s}
 .video-section:hover .play-state{transform:scale(1.12)}
@@ -197,8 +200,9 @@ p{margin:0}
   background-repeat:no-repeat;background-position:center;background-size:cover;
   position:relative;overflow:hidden;
 }
-.dermatologist-list-top.short{max-width:262px}
-.dermatologist-list-top{max-width:178px}
+.dermatologist-list-item h3{font-size:30px;overflow-wrap:break-word}
+.dermatologist-list-top.short{max-width:300px}
+.dermatologist-list-top{max-width:none}
 .dermatologist-list-item p{font-size:16px;margin-top:20px}
 .derma-note{font-size:16px}
 .dermatologist-list-item .button-black{align-self:flex-start;margin-top:24px}
@@ -314,7 +318,8 @@ p{margin:0}
 .footer-header{margin-bottom:60px}
 .footer-header .brand-text{font-size:22px;color:#fff}
 .links-wrapper{display:flex;flex-wrap:wrap;gap:42px 40px}
-.footer-block{min-width:122px}
+.footer-block{width:calc((100% - 80px) / 3);min-width:0}
+.footer-link{overflow-wrap:break-word}
 .footer-title{margin-bottom:16px;font-weight:600}
 .footer-list li+li{margin-top:8px}
 .footer-link{font-size:16px;transition:opacity .2s}
